@@ -1,0 +1,10 @@
+.env
+.venv/
+node_modules/
+.backup/
+data/
+.auryn/
+.auryn-home/
+__pycache__/
+*.rdb
+*.aof

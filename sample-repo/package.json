@@ -1,0 +1,30 @@
+{
+  "name": "orderdesk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "api",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev:api": "npm run dev --workspace @orderdesk/api",
+    "dev:web": "npm run dev --workspace @orderdesk/web",
+    "build": "npm run build --workspace @orderdesk/web",
+    "typecheck": "npm run typecheck --workspaces && tsc -p tsconfig.tests.json",
+    "test": "vitest run --config vitest.config.ts",
+    "test:bugs": "vitest run --config vitest.bugs.config.ts"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0"
+  }
+}

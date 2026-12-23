@@ -1,0 +1,25 @@
+name: graph-lab
+
+services:
+  falkordb:
+    # FalkorDB 4.20.1 (Redis 8.6.3), pinned by digest.
+    image: falkordb/falkordb@sha256:9042fdc4e53f5390ca5a3993aa71506523970efb40ffb9a98e6a4b1a9a4f8862
+    container_name: graph-lab-falkordb
+    ports:
+      - "127.0.0.1:${FALKORDB_PORT:-16390}:6379"
+      - "127.0.0.1:${FALKORDB_BROWSER_PORT:-13390}:3000"
+    environment:
+      FALKORDB_ARGS: "MAX_QUEUED_QUERIES 100 TIMEOUT_DEFAULT 30000 TIMEOUT_MAX 120000 RESULTSET_SIZE 10000"
+      REDIS_ARGS: "--appendonly yes"
+      NEXTAUTH_URL: "http://localhost:${FALKORDB_BROWSER_PORT:-13390}"
+    volumes:
+      - data:/var/lib/falkordb/data
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  data:
