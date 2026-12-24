@@ -22,9 +22,11 @@ function requireInteger(value: unknown, field: string, min: number): number {
   return value;
 }
 
+const PLAIN_ID = /^[1-9]\d*$/;
+
 export function parseId(value: unknown): number {
   const id = Number(value);
-  if (!Number.isInteger(id) || id < 1) {
+  if (!PLAIN_ID.test(String(value)) || !Number.isSafeInteger(id)) {
     throw badRequest('id must be a positive integer');
   }
   return id;

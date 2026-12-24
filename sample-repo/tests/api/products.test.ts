@@ -22,6 +22,10 @@ describe('products', () => {
     expect((await api.call('GET', '/api/products/999')).status).toBe(404);
   });
 
+  it.each(['1e1', '0x10', '1.0', '%201', '0', '-1', '99999999999999999999'])('rejects %s as an id', async (id) => {
+    expect((await api.call('GET', `/api/products/${id}`)).status).toBe(400);
+  });
+
   it('lets an admin create and update a product', async () => {
     const token = await api.login('admin');
     const created = await api.call('POST', '/api/products', {
