@@ -3,6 +3,7 @@ import { badRequest } from './errors';
 
 const DEFAULT_PAGE_SIZE = 10;
 const MAX_PAGE_SIZE = 50;
+const PLAIN_POSITIVE = /^[1-9]\d*$/;
 
 export interface PageRequest {
   page: number;
@@ -12,7 +13,7 @@ export interface PageRequest {
 function readPositive(value: unknown, fallback: number, field: string): number {
   if (value === undefined) return fallback;
   const parsed = Number(value);
-  if (!Number.isInteger(parsed) || parsed < 1) {
+  if (!PLAIN_POSITIVE.test(String(value)) || !Number.isSafeInteger(parsed)) {
     throw badRequest(`${field} must be a positive integer`);
   }
   return parsed;

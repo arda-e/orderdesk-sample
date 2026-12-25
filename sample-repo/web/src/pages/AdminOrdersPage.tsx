@@ -2,6 +2,7 @@ import {
   ALLOWED_TRANSITIONS,
   ORDER_STATUSES,
   formatMoney,
+  statusLabel,
   type Order,
   type OrderStatus,
   type Page,
@@ -51,7 +52,7 @@ export function AdminOrdersPage() {
           <option value="">All</option>
           {ORDER_STATUSES.map((value) => (
             <option key={value} value={value}>
-              {value}
+              {statusLabel(value)}
             </option>
           ))}
         </select>

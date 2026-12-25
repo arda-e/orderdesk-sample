@@ -18,6 +18,10 @@ describe('products', () => {
     expect((await api.call('GET', '/api/products?pageSize=51')).status).toBe(400);
   });
 
+  it.each(['1e1', '0x10', '1.0', '%201', '0', '-1', '99999999999999999999'])('rejects %s as a page', async (page) => {
+    expect((await api.call('GET', `/api/products?page=${page}`)).status).toBe(400);
+  });
+
   it('returns 404 for an unknown product', async () => {
     expect((await api.call('GET', '/api/products/999')).status).toBe(404);
   });
